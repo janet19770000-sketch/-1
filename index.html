@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EAT</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-label="EAT 点餐互动">
+      <section id="home" class="screen active">
+        <object class="base-svg" data="assets/svg/Frame%201.svg" type="image/svg+xml" aria-label="首页背景"></object>
+        <section class="food-layer" aria-label="食物轮播">
+          <div class="food-row top" id="foodTop"></div>
+          <div class="food-row bottom" id="foodBottom"></div>
+        </section>
+        <section class="choice-ui" aria-label="心情选择">
+          <div class="choices">
+            <button class="choice" type="button" data-choice="随便吃点"><i></i><span>随便<br>吃点</span></button>
+            <button class="choice selected" type="button" data-choice="正在纠结"><i></i><span>正在<br>纠结</span></button>
+            <button class="choice" type="button" data-choice="整点好的"><i></i><span>整点<br>好的</span></button>
+          </div>
+          <button class="primary" id="choose" type="button"><b>9</b>帮我选</button>
+        </section>
+      </section>
+
+      <section id="result" class="screen" aria-label="结果页">
+        <object class="base-svg" data="assets/svg/Frame17.svg" type="image/svg+xml" aria-label="推荐结果"></object>
+        <button class="result-action retry" id="retry" type="button" aria-label="重选"></button>
+        <button class="result-action share" id="share" type="button" aria-label="分享"></button>
+      </section>
+
+      <section id="retryPage" class="screen image-screen" aria-label="重新选择">
+        <img src="assets/images/e66b452d378cb119f5c81be27339526f.jpg" alt="再次选择">
+        <button class="retry-again" id="retryAgain" type="button" aria-label="重新选"></button>
+      </section>
+
+      <section id="retryResult" class="screen image-screen" aria-label="重选结果">
+        <img src="assets/images/3ddd61d24ae77104a303f6b75a138c27.jpg" alt="重选结果">
+      </section>
+
+      <section id="sharePage" class="screen image-screen" aria-label="分享页">
+        <img src="assets/images/a0af749102e485dddbbee1c28d172038.jpg" alt="分享页面">
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+const foodIcons=['cupcake.png','pie.png','strawberry.png','chicken.png','blueberries.png','peach.png'];
+const randomIcons=['屏幕截图 2026-08-02 030119.png','屏幕截图 2026-08-02 030130.png','屏幕截图 2026-08-02 030136.png','屏幕截图 2026-08-02 030139.png','屏幕截图 2026-08-02 030142.png','屏幕截图 2026-08-02 030145.png','屏幕截图 2026-08-02 030148.png','屏幕截图 2026-08-02 030156.png','屏幕截图 2026-08-02 030159.png','屏幕截图 2026-08-02 030203.png','屏幕截图 2026-08-02 030206.png','屏幕截图 2026-08-02 030210.png','屏幕截图 2026-08-02 030216.png'];
+const makeFood=(name)=>{const button=document.createElement('button');button.className='food';button.type='button';button.innerHTML=`<img src="assets/images/${name}" alt="食物">`;button.addEventListener('click',()=>button.querySelector('img').src=`assets/random/${encodeURIComponent(randomIcons[Math.floor(Math.random()*randomIcons.length)])}`);return button};
+['foodTop','foodBottom'].forEach((id,row)=>{const target=document.getElementById(id);[...foodIcons,...foodIcons].forEach((name,index)=>target.append(makeFood(foodIcons[(index+row*3)%foodIcons.length])))});
+const show=(id)=>{document.querySelectorAll('.screen').forEach(page=>page.classList.toggle('active',page.id===id));window.scrollTo(0,0)};
+const choices=[...document.querySelectorAll('.choice')];
+choices.forEach(choice=>choice.addEventListener('click',()=>{choices.forEach(item=>item.classList.remove('selected'));void choice.offsetWidth;choice.classList.add('selected')}));
+document.getElementById('choose').addEventListener('click',()=>show('result'));
+document.getElementById('retry').addEventListener('click',()=>show('retryPage'));
+document.getElementById('share').addEventListener('click',()=>show('sharePage'));
+document.getElementById('retryAgain').addEventListener('click',()=>show('retryResult'));
